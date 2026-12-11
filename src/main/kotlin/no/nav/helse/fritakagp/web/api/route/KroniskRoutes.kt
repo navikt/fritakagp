@@ -147,8 +147,11 @@ fun Route.kroniskRoutes(
                         data = om.writeValueAsString(KroniskSoeknadKvitteringProcessor.Jobbdata(soeknad.id)),
                     )
 
+                    // validerer ikke om innsender har tilgang til innsendt identitetsnummers navn
+                    val soeknadUtenNavn = soeknad.copy(navn = "—")
+
                     logger.info("Kronisk søknad mottatt OK.")
-                    call.respond(HttpStatusCode.Created, soeknad)
+                    call.respond(HttpStatusCode.Created, soeknadUtenNavn)
                     KroniskSoeknadMetrics.tellMottatt()
                 }
             }
