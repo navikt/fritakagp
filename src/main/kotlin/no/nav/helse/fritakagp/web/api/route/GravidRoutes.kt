@@ -119,7 +119,10 @@ fun Route.gravidRoutes(
                     data = om.writeValueAsString(GravidSoeknadKvitteringProcessor.Jobbdata(soeknad.id)),
                 )
 
-                call.respond(HttpStatusCode.Created, soeknad)
+                // tar bort navn da vi ikke validerer om innsender har tilgang
+                val soeknadUtenNavn = soeknad.copy(navn = "—")
+
+                call.respond(HttpStatusCode.Created, soeknadUtenNavn)
                 GravidSoeknadMetrics.tellMottatt()
             }
         }
