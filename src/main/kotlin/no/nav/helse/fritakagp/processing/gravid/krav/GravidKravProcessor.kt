@@ -119,7 +119,7 @@ class GravidKravProcessor(
         val id =
             runBlocking {
                 val journalpostId =
-                    dokarkivKlient.opprettOgFerdigstillJournalpost(
+                    dokarkivKlient.opprettOgFerdigstillJournalpostInngaaende(
                         tittel = GravidKrav.TITTEL,
                         gjelderPerson = GjelderPerson(krav.identitetsnummer),
                         avsender = Avsender.Organisasjon(krav.virksomhetsnummer, krav.virksomhetsnavn ?: "Ukjent arbeidsgiver"),

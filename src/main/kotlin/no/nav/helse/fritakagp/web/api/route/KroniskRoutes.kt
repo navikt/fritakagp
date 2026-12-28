@@ -235,11 +235,10 @@ fun Route.kroniskRoutes(
 
                     authService.validerTilgangTilOrganisasjon(this, request.virksomhetsnummer)
 
-                    val callId = UUID.randomUUID().toString()
-                    logger.info("Hent ansettelsesperioder fra aareg, callId: $callId")
+                    logger.info("Hent ansettelsesperioder fra aareg.")
                     val ansettelsesperioder =
                         aaregClient
-                            .hentAnsettelsesperioder(request.identitetsnummer, callId)
+                            .hentAnsettelsesperioder(request.identitetsnummer)
                             .get(Orgnr(request.virksomhetsnummer))
                             .orEmpty()
 
@@ -301,7 +300,7 @@ fun Route.kroniskRoutes(
                     logger.info("Hent ansettelsesperioder fra aareg.")
                     val ansettelsesperioder =
                         aaregClient
-                            .hentAnsettelsesperioder(request.identitetsnummer, UUID.randomUUID().toString())
+                            .hentAnsettelsesperioder(request.identitetsnummer)
                             .get(Orgnr(request.virksomhetsnummer))
                             .orEmpty()
 

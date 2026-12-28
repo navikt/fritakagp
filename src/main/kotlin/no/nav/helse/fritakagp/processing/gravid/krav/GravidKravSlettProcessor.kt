@@ -59,7 +59,7 @@ class GravidKravSlettProcessor(
         val krav = getOrThrow(jobb)
         logger.info("Sletter krav ${krav.id}")
         try {
-            krav.sletteJournalpostId = journalførSletting(krav)
+            krav.sletteJournalpostId = journalfoerSletting(krav)
             krav.oppgaveId = opprettOppgave(krav)
             bakgrunnsjobbRepo.save(
                 Bakgrunnsjobb(
@@ -94,12 +94,12 @@ class GravidKravSlettProcessor(
         }
     }
 
-    fun journalførSletting(krav: GravidKrav): String {
+    fun journalfoerSletting(krav: GravidKrav): String {
         val journalfoeringsTittel = "Annuller ${GravidKrav.TITTEL}"
         val id =
             runBlocking {
                 val journalpostId =
-                    dokarkivKlient.opprettOgFerdigstillJournalpost(
+                    dokarkivKlient.opprettOgFerdigstillJournalpostInngaaende(
                         tittel = journalfoeringsTittel,
                         gjelderPerson = GjelderPerson(krav.identitetsnummer),
                         avsender = Avsender.Organisasjon(krav.virksomhetsnummer, krav.virksomhetsnavn ?: "Ukjent arbeidsgiver"),

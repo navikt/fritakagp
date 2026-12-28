@@ -46,8 +46,6 @@ sealed class Env(
 
     // Integrasjoner (URL)
 
-    val altinnServiceOwnerServiceId = "altinn.service_id".prop()
-
     val altinnTilgangerScope = "altinn_tilganger.scope".prop()
     val altinnTilgangerBaseUrl = "altinn_tilganger.base_url".prop()
 

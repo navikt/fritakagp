@@ -62,7 +62,7 @@ class KroniskKravProcessorTest {
         every { repositoryMock.getById(krav.id) } returns krav
         every { bucketStorageMock.getDocAsString(any()) } returns null
         every { pdlServiceMock.hentAktoerId(krav.identitetsnummer) } returns "aktør-id"
-        coEvery { joarkMock.opprettOgFerdigstillJournalpost(any(), any(), any(), any(), any(), any(), any(), any()) } returns OpprettOgFerdigstillResponse(arkivReferanse, true, null, emptyList())
+        coEvery { joarkMock.opprettOgFerdigstillJournalpostInngaaende(any(), any(), any(), any(), any(), any(), any(), any()) } returns OpprettOgFerdigstillResponse(arkivReferanse, true, null, emptyList())
         coEvery { oppgaveMock.opprettOppgave(any(), any()) } returns KroniskTestData.kroniskOpprettOppgaveResponse.copy(id = oppgaveId)
         coEvery { brregServiceMock.hentOrganisasjonNavn(krav.virksomhetsnummer) } returns "Stark Industries"
     }
@@ -72,7 +72,7 @@ class KroniskKravProcessorTest {
         krav.journalpostId = "joark"
         prosessor.prosesser(jobb)
 
-        coVerify(exactly = 0) { joarkMock.opprettOgFerdigstillJournalpost(any(), any(), any(), any(), any(), any(), any(), any()) }
+        coVerify(exactly = 0) { joarkMock.opprettOgFerdigstillJournalpostInngaaende(any(), any(), any(), any(), any(), any(), any(), any()) }
         verify(exactly = 1) { bucketStorageMock.deleteDoc(krav.id) }
     }
 
@@ -92,7 +92,7 @@ class KroniskKravProcessorTest {
         val filtypeArkiv = "pdf"
 
         every { bucketStorageMock.getDocAsString(krav.id) } returns BucketDocument(dokumentData, filtypeArkiv)
-        coEvery { joarkMock.opprettOgFerdigstillJournalpost(any(), any(), any(), any(), any(), any(), any(), any()) } returns OpprettOgFerdigstillResponse(arkivReferanse, true, "M", emptyList())
+        coEvery { joarkMock.opprettOgFerdigstillJournalpostInngaaende(any(), any(), any(), any(), any(), any(), any(), any()) } returns OpprettOgFerdigstillResponse(arkivReferanse, true, "M", emptyList())
 
         Base64.getEncoder().encodeToString(objectMapper.writeValueAsBytes(krav))
         prosessor.prosesser(jobb)
@@ -101,7 +101,7 @@ class KroniskKravProcessorTest {
         verify(exactly = 1) { bucketStorageMock.deleteDoc(krav.id) }
 
         coVerify(exactly = 1) {
-            joarkMock.opprettOgFerdigstillJournalpost(
+            joarkMock.opprettOgFerdigstillJournalpostInngaaende(
                 KroniskKrav.TITTEL,
                 any(),
                 any(),
@@ -158,7 +158,7 @@ class KroniskKravProcessorTest {
         assertThat(krav.journalpostId).isEqualTo(arkivReferanse)
         assertThat(krav.oppgaveId).isEqualTo(oppgaveId.toString())
 
-        coVerify(exactly = 1) { joarkMock.opprettOgFerdigstillJournalpost(any(), any(), any(), any(), any(), any(), any(), any()) }
+        coVerify(exactly = 1) { joarkMock.opprettOgFerdigstillJournalpostInngaaende(any(), any(), any(), any(), any(), any(), any(), any()) }
         coVerify(exactly = 1) {
             oppgaveMock.opprettOppgave(
                 withArg {
@@ -202,7 +202,7 @@ class KroniskKravProcessorTest {
         assertThat(krav.journalpostId).isEqualTo(arkivReferanse)
         assertThat(krav.oppgaveId).isNull()
 
-        coVerify(exactly = 1) { joarkMock.opprettOgFerdigstillJournalpost(any(), any(), any(), any(), any(), any(), any(), any()) }
+        coVerify(exactly = 1) { joarkMock.opprettOgFerdigstillJournalpostInngaaende(any(), any(), any(), any(), any(), any(), any(), any()) }
         coVerify(exactly = 1) { oppgaveMock.opprettOppgave(any(), any()) }
         verify(exactly = 1) { repositoryMock.update(krav) }
     }
