@@ -106,7 +106,7 @@ class GravidSoeknadProcessor(
         val id =
             runBlocking {
                 val journalpostId =
-                    dokarkivKlient.opprettOgFerdigstillJournalpost(
+                    dokarkivKlient.opprettOgFerdigstillJournalpostInngaaende(
                         tittel = GravidSoeknad.TITTEL,
                         gjelderPerson = GjelderPerson(soeknad.identitetsnummer),
                         avsender = Avsender.Organisasjon(soeknad.virksomhetsnummer, soeknad.virksomhetsnavn ?: "Ukjent arbeidsgiver"),

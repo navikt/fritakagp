@@ -32,7 +32,6 @@ fun Module.externalSystemClients(env: Env) {
     single {
         Altinn3OBOClient(
             baseUrl = env.altinnTilgangerBaseUrl,
-            serviceCode = env.altinnServiceOwnerServiceId,
             ressurs = Altinn3Ressurs.FRITAKAGP,
             cacheConfig = LocalCache.Config(60.minutes, 250),
         )

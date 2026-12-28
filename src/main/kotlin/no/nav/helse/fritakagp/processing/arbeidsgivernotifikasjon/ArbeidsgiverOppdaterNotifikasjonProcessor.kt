@@ -8,6 +8,7 @@ import no.nav.hag.utils.bakgrunnsjobb.BakgrunnsjobbProsesserer
 import no.nav.helse.fritakagp.db.GravidKravRepository
 import no.nav.helse.fritakagp.db.KroniskKravRepository
 import no.nav.helsearbeidsgiver.arbeidsgivernotifikasjon.ArbeidsgiverNotifikasjonKlient
+import no.nav.helsearbeidsgiver.arbeidsgivernotifikasjon.Tjeneste
 import no.nav.helsearbeidsgiver.arbeidsgivernotifkasjon.graphql.generated.enums.SaksStatus
 import no.nav.helsearbeidsgiver.utils.log.logger
 import java.time.LocalDateTime
@@ -45,7 +46,7 @@ class ArbeidsgiverOppdaterNotifikasjonProcessor(
             runBlocking {
                 arbeidsgiverNotifikasjonKlient.nyStatusSakByGrupperingsid(
                     grupperingsid = jobbData.skjemaId.toString(),
-                    merkelapp = "Fritak arbeidsgiverperiode",
+                    tjeneste = Tjeneste.FRITAKAGP,
                     status = SaksStatus.MOTTATT,
                     tidspunkt = tidspunkt.atOffset(ZoneOffset.of("+1")).format(DateTimeFormatter.ISO_OFFSET_DATE_TIME),
                 )

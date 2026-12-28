@@ -84,7 +84,7 @@ fun Module.mockExternalDependencies() {
     single { MockBrukernotifikasjonBeskjedSender() } bind BrukernotifikasjonSender::class
     single {
         mockk<AaregClient> {
-            coEvery { hentAnsettelsesperioder(any(), any()) } returns
+            coEvery { hentAnsettelsesperioder(any()) } returns
                 mapOf(
                     Orgnr("810007842") to setOf(Periode(LocalDate.MIN, null)),
                     Orgnr("910098896") to setOf(Periode(LocalDate.MIN, null)),

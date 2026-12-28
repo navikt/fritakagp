@@ -123,7 +123,7 @@ class KroniskKravProcessor(
         val id =
             runBlocking {
                 val journalpostId =
-                    dokarkivKlient.opprettOgFerdigstillJournalpost(
+                    dokarkivKlient.opprettOgFerdigstillJournalpostInngaaende(
                         tittel = KroniskKrav.TITTEL,
                         gjelderPerson = GjelderPerson(krav.identitetsnummer),
                         avsender = Avsender.Organisasjon(krav.virksomhetsnummer, krav.virksomhetsnavn ?: "Ukjent arbeidsgiver"),

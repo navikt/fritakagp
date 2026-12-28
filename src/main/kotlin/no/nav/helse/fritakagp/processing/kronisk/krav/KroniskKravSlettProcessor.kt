@@ -99,7 +99,7 @@ class KroniskKravSlettProcessor(
         val id =
             runBlocking {
                 val journalpostId =
-                    dokarkivKlient.opprettOgFerdigstillJournalpost(
+                    dokarkivKlient.opprettOgFerdigstillJournalpostInngaaende(
                         tittel = journalfoeringsTittel,
                         gjelderPerson = GjelderPerson(krav.identitetsnummer),
                         avsender = Avsender.Organisasjon(krav.virksomhetsnummer, krav.virksomhetsnavn ?: "Ukjent arbeidsgiver"),

@@ -188,7 +188,7 @@ fun Route.gravidRoutes(
                 authService.validerTilgangTilOrganisasjon(this, request.virksomhetsnummer)
                 val ansettelsesperioder =
                     aaregClient
-                        .hentAnsettelsesperioder(request.identitetsnummer, UUID.randomUUID().toString())
+                        .hentAnsettelsesperioder(request.identitetsnummer)
                         .get(Orgnr(request.virksomhetsnummer))
                         .orEmpty()
 
@@ -231,7 +231,7 @@ fun Route.gravidRoutes(
 
                 val ansettelsesperioder =
                     aaregClient
-                        .hentAnsettelsesperioder(request.identitetsnummer, UUID.randomUUID().toString())
+                        .hentAnsettelsesperioder(request.identitetsnummer)
                         .get(Orgnr(request.virksomhetsnummer))
                         .orEmpty()
 

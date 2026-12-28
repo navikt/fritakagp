@@ -8,6 +8,7 @@ import no.nav.hag.utils.bakgrunnsjobb.BakgrunnsjobbProsesserer
 import no.nav.helse.fritakagp.db.GravidKravRepository
 import no.nav.helse.fritakagp.db.KroniskKravRepository
 import no.nav.helsearbeidsgiver.arbeidsgivernotifikasjon.ArbeidsgiverNotifikasjonKlient
+import no.nav.helsearbeidsgiver.arbeidsgivernotifikasjon.Tjeneste
 import no.nav.helsearbeidsgiver.arbeidsgivernotifkasjon.graphql.generated.enums.SaksStatus
 import no.nav.helsearbeidsgiver.utils.log.logger
 import java.util.UUID
@@ -38,7 +39,7 @@ class ArbeidsgiverNotifikasjonProcessor(
                 arbeidsgiverNotifikasjonKlient.opprettNySak(
                     virksomhetsnummer = sak.virkomhetsnummer,
                     grupperingsid = sak.id.toString(),
-                    merkelapp = "Fritak arbeidsgiverperiode",
+                    tjeneste = Tjeneste.FRITAKAGP,
                     lenke = sak.lenke,
                     tittel = sak.tittel,
                     statusTekst = "Mottatt",
